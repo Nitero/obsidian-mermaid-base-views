@@ -1,5 +1,5 @@
 import {MermaidBasesView} from "../core/mermaid-bases-view";
-import {escapeMermaidQuotedLabel} from "../utils/mermaid-text";
+import {escapeMermaidQuotedText} from "../utils/mermaid-text";
 import {parseFiniteNumber} from "../utils/numeric-values";
 import {MERMAID_CONFIG_EXAMPLES} from "../view-options/mermaid-config-examples";
 import {MermaidViewRegistrationData} from "../core/mermaid-view-registration-data";
@@ -87,7 +87,7 @@ export class PieChartView extends MermaidBasesView {
 
 		const lines = [`pie${showDataLabel ? " showData" : ""}${title !== null ? ` title ${title}` : ""}`];
 		for (const [label, amount] of categoryTotals)
-			lines.push(`    "${escapeMermaidQuotedLabel(label)}" : ${amount}`);
+			lines.push(`    "${escapeMermaidQuotedText(label)}" : ${amount}`);
 
 		const mermaidCode = lines.join("\n");
 

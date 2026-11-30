@@ -1,5 +1,5 @@
 import {type BasesEntryGroup, type BasesPropertyId, type TFile} from "obsidian";
-import {escapeMermaidQuotedLabel} from "../../utils/mermaid-text";
+import {escapeMermaidQuotedText} from "../../utils/mermaid-text";
 import {parseFiniteNumber} from "../../utils/numeric-values";
 import {resolveNumericRange} from "../../utils/numeric-range";
 
@@ -130,7 +130,7 @@ function formatRadarCode(
 
 	for (const chunk of axisChunks) {
 		const parts = chunk.map((axis) => {
-			return `${axis.id}["${escapeMermaidQuotedLabel(axis.label)}"]`;
+			return `${axis.id}["${escapeMermaidQuotedText(axis.label)}"]`;
 		});
 		lines.push(`  axis ${parts.join(", ")}`);
 	}
@@ -138,7 +138,7 @@ function formatRadarCode(
 	for (let index = 0; index < curves.length; index++) {
 		const curve = curves[index]!;
 		const values = curve.values.join(", ");
-		lines.push(`  curve id${index}["${escapeMermaidQuotedLabel(curve.label)}"]{${values}}`);
+		lines.push(`  curve id${index}["${escapeMermaidQuotedText(curve.label)}"]{${values}}`);
 	}
 
 	if (maxValue !== null)

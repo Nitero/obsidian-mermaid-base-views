@@ -1,5 +1,5 @@
 import {MermaidBasesView} from "../core/mermaid-bases-view";
-import {escapeMermaidQuotedLabel} from "../utils/mermaid-text";
+import {escapeMermaidQuotedText} from "../utils/mermaid-text";
 import {parseFiniteNumber} from "../utils/numeric-values";
 import {resolveNumericRange} from "../utils/numeric-range";
 import {MERMAID_CONFIG_EXAMPLES} from "../view-options/mermaid-config-examples";
@@ -123,16 +123,16 @@ export class XYChartView extends MermaidBasesView {
 			return;
 		}
 
-		const xAxis = `[${xLabels.map((label) => `"${escapeMermaidQuotedLabel(label)}"`).join(", ")}]`;
+		const xAxis = `[${xLabels.map((label) => `"${escapeMermaidQuotedText(label)}"`).join(", ")}]`;
 		const valuesArray = `[${yValues.join(", ")}]`;
 
 		const lines: string[] = [];
 
 		lines.push("xychart-beta");
 		if (title !== null)
-			lines.push(`    title ${title}`);
+			lines.push(`    title "${escapeMermaidQuotedText(title)}"`);
 		lines.push(`    x-axis ${xAxis}`);
-		lines.push(`    y-axis "${escapeMermaidQuotedLabel(yAxisLabel)}" ${range.min} --> ${range.max}`);
+		lines.push(`    y-axis "${escapeMermaidQuotedText(yAxisLabel)}" ${range.min} --> ${range.max}`);
 
 		if (chartType === "line") {
 			lines.push(`    line ${valuesArray}`);

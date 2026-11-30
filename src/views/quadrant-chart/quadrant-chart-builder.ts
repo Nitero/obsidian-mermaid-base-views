@@ -1,5 +1,5 @@
 import {type BasesEntryGroup, type BasesPropertyId, type TFile} from "obsidian";
-import {escapeMermaidQuotedLabel} from "../../utils/mermaid-text";
+import {escapeMermaidQuotedText} from "../../utils/mermaid-text";
 import {parseFiniteNumber} from "../../utils/numeric-values";
 import {resolveNumericRange} from "../../utils/numeric-range";
 
@@ -115,8 +115,8 @@ function formatAxisLabels(startLabel: string, endLabel: string): string | null {
 	if (!start && !end)
 		return null;
 	// Mermaid requires a text token before the arrow, even when that label is hidden.
-	const quotedStart = `"${escapeMermaidQuotedLabel(start || " ")}"`;
-	return end ? `${quotedStart} --> "${escapeMermaidQuotedLabel(end)}"` : quotedStart;
+	const quotedStart = `"${escapeMermaidQuotedText(start || " ")}"`;
+	return end ? `${quotedStart} --> "${escapeMermaidQuotedText(end)}"` : quotedStart;
 }
 
 function formatQuadrantCode(normalizedPoints: Point[], options: QuadrantChartOptions): string {
@@ -138,19 +138,19 @@ function formatQuadrantCode(normalizedPoints: Point[], options: QuadrantChartOpt
 	if (yAxisLabels)
 		lines.push(`    y-axis ${yAxisLabels}`);
 	if (quadrantLabelTopRight)
-		lines.push(`    quadrant-1 "${escapeMermaidQuotedLabel(quadrantLabelTopRight)}"`);
+		lines.push(`    quadrant-1 "${escapeMermaidQuotedText(quadrantLabelTopRight)}"`);
 	if (quadrantLabelTopLeft)
-		lines.push(`    quadrant-2 "${escapeMermaidQuotedLabel(quadrantLabelTopLeft)}"`);
+		lines.push(`    quadrant-2 "${escapeMermaidQuotedText(quadrantLabelTopLeft)}"`);
 	if (quadrantLabelBottomLeft)
-		lines.push(`    quadrant-3 "${escapeMermaidQuotedLabel(quadrantLabelBottomLeft)}"`);
+		lines.push(`    quadrant-3 "${escapeMermaidQuotedText(quadrantLabelBottomLeft)}"`);
 	if (quadrantLabelBottomRight)
-		lines.push(`    quadrant-4 "${escapeMermaidQuotedLabel(quadrantLabelBottomRight)}"`);
+		lines.push(`    quadrant-4 "${escapeMermaidQuotedText(quadrantLabelBottomRight)}"`);
 
 	for (const point of normalizedPoints) {
 		if (point.series !== null)
-			lines.push(`    "${escapeMermaidQuotedLabel(point.label)}":::basesMermaidSeries${point.series}: [${point.x}, ${point.y}]`);
+			lines.push(`    "${escapeMermaidQuotedText(point.label)}":::basesMermaidSeries${point.series}: [${point.x}, ${point.y}]`);
 		else
-			lines.push(`    "${escapeMermaidQuotedLabel(point.label)}": [${point.x}, ${point.y}]`);
+			lines.push(`    "${escapeMermaidQuotedText(point.label)}": [${point.x}, ${point.y}]`);
 	}
 	return lines.join("\n");
 }

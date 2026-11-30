@@ -1,4 +1,4 @@
-export function escapeMermaidQuotedLabel(text: string): string {
+export function escapeMermaidQuotedText(text: string): string {
 	return text.replace(/[&#"`]/g, (character) => `#${character.charCodeAt(0)};`);
 }
 

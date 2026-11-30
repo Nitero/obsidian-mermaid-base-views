@@ -1,5 +1,5 @@
 import {type BasesEntryGroup, type CachedMetadata, type TFile} from "obsidian";
-import {escapeMermaidQuotedLabel} from "../../utils/mermaid-text";
+import {escapeMermaidQuotedText} from "../../utils/mermaid-text";
 import {getBodyLinksForSource, getFrontmatterLinksForSource} from "../../links/note-links";
 import {getGroupLabel} from "../../links/group-label";
 
@@ -57,7 +57,7 @@ export function buildMindmapCode(
 	const noteNodes = new Map(allPaths.map((path, index) => [path, `n${index}`]));
 	const visited = new Set<string>();
 	const lines = ["mindmap", options.rootLabel === null
-		? "  root" : `  root["${escapeMermaidQuotedLabel(options.rootLabel)}"]`];
+		? "  root" : `  root["${escapeMermaidQuotedText(options.rootLabel)}"]`];
 
 	const renderNode = (path: string, level: number, groupedPaths?: ReadonlySet<string>): void => {
 		if (visited.has(path))
@@ -68,7 +68,7 @@ export function buildMindmapCode(
 			return;
 		const nodeId = noteNodes.get(path)!;
 		const label = options.getLabel(file);
-		lines.push(`${"  ".repeat(level)}${nodeId}["${escapeMermaidQuotedLabel(label)}"]`);
+		lines.push(`${"  ".repeat(level)}${nodeId}["${escapeMermaidQuotedText(label)}"]`);
 		lines.push(`${"  ".repeat(level + 1)}:::bases-mermaid-note-${nodeId}`);
 		for (const childPath of outgoingLinks.get(path) ?? []) {
 			if (!groupedPaths?.has(childPath))
@@ -82,7 +82,7 @@ export function buildMindmapCode(
 			if (group.entries.length === 0)
 				continue;
 			const label = getGroupLabel(group, `No value (${groupIndex + 1})`);
-			const safeLabel = escapeMermaidQuotedLabel(label.replace(/[\r\n]/g, " "));
+			const safeLabel = escapeMermaidQuotedText(label.replace(/[\r\n]/g, " "));
 			lines.push(`    g${groupIndex}["${safeLabel}"]`);
 			for (const entry of group.entries)
 				renderNode(entry.file.path, 3, groupedPaths);

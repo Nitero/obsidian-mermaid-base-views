@@ -1,5 +1,5 @@
 import {type BasesEntryGroup} from "obsidian";
-import {escapeMermaidQuotedLabel} from "../../utils/mermaid-text";
+import {escapeMermaidQuotedText} from "../../utils/mermaid-text";
 import {type FlowchartEdge, type FlowchartGraph} from "./flowchart-graph";
 import {getGroupLabel} from "../../links/group-label";
 
@@ -26,11 +26,11 @@ export function buildFlowchartCode(
 			const groupLabel = getGroupLabel(group, `No value (${groupIndex + 1})`);
 			const groupId = `g${groupIndex}`;
 
-			lines.push(`    subgraph ${groupId}["${escapeMermaidQuotedLabel(groupLabel)}"]`);
+			lines.push(`    subgraph ${groupId}["${escapeMermaidQuotedText(groupLabel)}"]`);
 
 			for (const nodeId of nodeSet) {
 				const label = graph.nodeIdToLabel.get(nodeId) ?? nodeId;
-				lines.push(`        ${nodeId}["${escapeMermaidQuotedLabel(label)}"]`);
+				lines.push(`        ${nodeId}["${escapeMermaidQuotedText(label)}"]`);
 			}
 
 			lines.push("    end");
@@ -41,12 +41,12 @@ export function buildFlowchartCode(
 				continue;
 
 			const label = graph.nodeIdToLabel.get(id) ?? path;
-			lines.push(`    ${id}["${escapeMermaidQuotedLabel(label)}"]`);
+			lines.push(`    ${id}["${escapeMermaidQuotedText(label)}"]`);
 		}
 	} else {
 		for (const [path, id] of graph.fileToNodeId.entries()) {
 			const label = graph.nodeIdToLabel.get(id) ?? path;
-			lines.push(`    ${id}["${escapeMermaidQuotedLabel(label)}"]`);
+			lines.push(`    ${id}["${escapeMermaidQuotedText(label)}"]`);
 		}
 	}
 
