@@ -1,6 +1,7 @@
 import {MermaidBasesView} from "../core/mermaid-bases-view";
 import {escapeMermaidQuotedText} from "../utils/mermaid-text";
 import {parseFiniteNumber} from "../utils/numeric-values";
+import {formatAggregateNumber} from "../utils/aggregate-number-format";
 import {MERMAID_CONFIG_EXAMPLES} from "../view-options/mermaid-config-examples";
 import {MermaidViewRegistrationData} from "../core/mermaid-view-registration-data";
 import {createPropertyTypeFilter} from "../view-options/property-filters";
@@ -40,6 +41,7 @@ export class PieChartView extends MermaidBasesView {
 				key: COMMON_VIEW_OPTIONS.showDataLabel.key,
 				default: COMMON_VIEW_OPTIONS.showDataLabel.default,
 			},
+			{type: "text", ...COMMON_VIEW_OPTIONS.decimalPlaces},
 			{
 				type: "text",
 				displayName: COMMON_VIEW_OPTIONS.mermaidConfigOverride.displayName,
@@ -57,6 +59,12 @@ export class PieChartView extends MermaidBasesView {
 
 		if (!categoryPropertyId) {
 			this.containerEl.createDiv({text: "Configure a category property in the view settings."});
+			return;
+		}
+
+		const decimalPlaces = this.getNumberConfig(COMMON_VIEW_OPTIONS.decimalPlaces.key);
+		if (decimalPlaces !== null && (!Number.isInteger(decimalPlaces) || decimalPlaces < 0 || decimalPlaces > 100)) {
+			this.containerEl.createDiv({text: "Decimal places must be a whole number from 0 to 100, or empty for automatic precision."});
 			return;
 		}
 
@@ -87,7 +95,7 @@ export class PieChartView extends MermaidBasesView {
 
 		const lines = [`pie${showDataLabel ? " showData" : ""}${title !== null ? ` title ${title}` : ""}`];
 		for (const [label, amount] of categoryTotals)
-			lines.push(`    "${escapeMermaidQuotedText(label)}" : ${amount}`);
+			lines.push(`    "${escapeMermaidQuotedText(label)}" : ${formatAggregateNumber(amount, decimalPlaces)}`);
 
 		const mermaidCode = lines.join("\n");
 

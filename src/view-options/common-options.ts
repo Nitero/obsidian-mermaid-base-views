@@ -23,6 +23,12 @@ export const COMMON_VIEW_OPTIONS = {
 		key: "showDataLabel",
 		default: false,
 	},
+	decimalPlaces: {
+		displayName: "Decimal places (optional)",
+		key: "decimalPlaces",
+		default: "",
+		placeholder: "number",
+	},
 } as const;
 
 export const COMMON_OPTION_GROUPS = {

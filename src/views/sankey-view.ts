@@ -1,6 +1,7 @@
 import {MermaidBasesView} from "../core/mermaid-bases-view";
 import {escapeCsvField} from "../utils/mermaid-text";
 import {parseFiniteNumber} from "../utils/numeric-values";
+import {formatAggregateNumber} from "../utils/aggregate-number-format";
 import {MERMAID_CONFIG_EXAMPLES} from "../view-options/mermaid-config-examples";
 import {parsePropertyId, type BasesPropertyId} from "obsidian";
 import {MermaidViewRegistrationData} from "../core/mermaid-view-registration-data";
@@ -20,6 +21,7 @@ export class SankeyView extends MermaidBasesView {
 				displayName: "Flows (source name, target name, value property)",
 				key: "flows",
 			},
+			{type: "text", ...COMMON_VIEW_OPTIONS.decimalPlaces},
 			{
 				type: "text",
 				displayName: COMMON_VIEW_OPTIONS.mermaidConfigOverride.displayName,
@@ -35,6 +37,12 @@ export class SankeyView extends MermaidBasesView {
 
 		if (flowItems.length < 3) {
 			this.containerEl.createDiv({text: "Add at least one flow triple (source name, target name, value property) in the view settings."});
+			return;
+		}
+
+		const decimalPlaces = this.getNumberConfig(COMMON_VIEW_OPTIONS.decimalPlaces.key);
+		if (decimalPlaces !== null && (!Number.isInteger(decimalPlaces) || decimalPlaces < 0 || decimalPlaces > 100)) {
+			this.containerEl.createDiv({text: "Decimal places must be a whole number from 0 to 100, or empty for automatic precision."});
 			return;
 		}
 
@@ -105,7 +113,7 @@ export class SankeyView extends MermaidBasesView {
 		lines.push("%% source,target,value");
 
 		for (const resolvedFlow of resolvedFlows)
-			lines.push(`${escapeCsvField(resolvedFlow.source)},${escapeCsvField(resolvedFlow.target)},${resolvedFlow.value}`);
+			lines.push(`${escapeCsvField(resolvedFlow.source)},${escapeCsvField(resolvedFlow.target)},${formatAggregateNumber(resolvedFlow.value, decimalPlaces)}`);
 
 		const mermaidCode = lines.join("\n");
 		await this.renderMermaid(mermaidCode, this.plugin.settings.sankeyMermaidConfig);
